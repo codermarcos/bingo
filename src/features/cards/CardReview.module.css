@@ -1,0 +1,16 @@
+.review {
+  display: grid;
+  gap: 12px;
+}
+
+.review img {
+  display: block;
+  width: min(100%, 300px);
+  margin: auto;
+  border-radius: 8px;
+}
+
+.error {
+  color: light-dark(#b3123a, #ff8aa0);
+  font-weight: 600;
+}

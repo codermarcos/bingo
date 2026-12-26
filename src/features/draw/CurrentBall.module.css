@@ -1,0 +1,46 @@
+.current {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ball {
+  flex: none;
+  width: 112px;
+  height: 88px;
+  padding: 0;
+  border-radius: 16px;
+  background: var(--column, var(--soft));
+  color: #fff;
+  font-size: 38px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.ball:disabled {
+  color: var(--dim);
+  opacity: 1;
+}
+
+.count {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.recent {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 30px;
+  color: var(--dim);
+  font-size: 14px;
+}
+
+.recent b {
+  padding: 5px 7px;
+  border-radius: 7px;
+  background: var(--column);
+  color: #fff;
+  white-space: nowrap;
+}

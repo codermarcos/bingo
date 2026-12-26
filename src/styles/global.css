@@ -1,0 +1,119 @@
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #131211);
+  --ink: light-dark(#1c1917, #f7f5f2);
+  --soft: light-dark(#f0eeec, #262322);
+  --dim: light-dark(#57534e, #b5aea7);
+  --focus: light-dark(#2563eb, #8ab4ff);
+}
+
+/* Cor de cada coluna do bingo, usada no painel e nas cartelas. */
+[data-column='0'] {
+  --column: #0279b8;
+}
+[data-column='1'] {
+  --column: #05805a;
+}
+[data-column='2'] {
+  --column: #a56a00;
+}
+[data-column='3'] {
+  --column: #2563eb;
+}
+[data-column='4'] {
+  --column: #dc1c46;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body,
+button,
+input,
+select {
+  font-family: Inter, system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--soft);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+input,
+select {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 10px;
+  border: 1px solid var(--dim);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+:is(button, input, select):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.primary {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.buttons button {
+  flex: 1 1 auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

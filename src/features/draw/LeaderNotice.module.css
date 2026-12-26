@@ -1,0 +1,11 @@
+.notice {
+  text-align: start;
+  font-size: 15px;
+}
+
+.notice[data-won='true'] {
+  background: #05805a;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 800;
+}

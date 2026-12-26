@@ -1,0 +1,25 @@
+.screen {
+  display: grid;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+
+.screen p,
+.screen h2 {
+  margin: 0;
+}
+
+.screen h2 {
+  font-size: 20px;
+}
+
+.screen output:empty {
+  display: none;
+}
+
+.screen label {
+  display: grid;
+  gap: 4px;
+  color: var(--dim);
+  font-size: 14px;
+}

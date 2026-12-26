@@ -1,0 +1,37 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.grid b {
+  text-align: center;
+  font-size: 18px;
+}
+
+.grid span {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  border-radius: 6px;
+  background: var(--soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.grid span[data-drawn='true'] {
+  background: var(--column);
+  color: #fff;
+  font-weight: 800;
+}
+
+.grid input {
+  padding: 0;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.grid input[aria-invalid='true'] {
+  border-color: #a56a00;
+  background: #ffe08a;
+  color: #1c1917;
+}
