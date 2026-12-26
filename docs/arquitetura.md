@@ -82,6 +82,22 @@ flowchart LR
   elemento -- não --> aviso["Avisa na tela"]
 ```
 
+## Publicação
+
+O site fica em **[bingo.codermarcos.zone](https://bingo.codermarcos.zone)**, no GitHub Pages.
+
+```mermaid
+flowchart LR
+  push["Push na main"] --> check["npm run check"]
+  check -- passou --> pages["GitHub Pages"]
+  check -- falhou --> para["Nada é publicado"]
+  pages --> sw["Service worker<br/>guarda no aparelho"]
+```
+
+Na primeira visita, o [service worker](../public/sw.js) guarda o app. Depois disso ele abre sempre a cópia guardada e busca a versão nova em segundo plano. Por isso uma atualização só aparece **na segunda vez** que a pessoa abre o app depois dela.
+
+O domínio é definido em Settings > Pages, porque o GitHub ignora o arquivo `CNAME` quando a publicação vem de uma esteira. No DNS, `bingo` é um `CNAME` para `codermarcos.github.io`. Ao desligar o Pages, remova também esse registro, para ninguém publicar no seu endereço.
+
 ## Build
 
 O Vite junta código, estilos, 75 vozes em MP3 e os pesos da rede em um só `dist/index.html`. As vozes e os pesos continuam como arquivos comuns no repositório e só viram texto embutido no build.

@@ -24,6 +24,7 @@
     "test:non-functional": "playwright test --project=nao-funcional",
     "train:samples": "node tools/training/generate.ts",
     "train": "node tools/training/train.ts",
+    "docs:icons": "node tools/icons.ts",
     "docs:screenshots": "npm run build && node tools/screenshots.ts"
   },
   "dependencies": {

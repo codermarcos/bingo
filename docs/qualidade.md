@@ -29,15 +29,15 @@ Qualquer aviso reprova. Uma exceção no código precisa dizer o motivo no comen
 
 ## Testes
 
-| Tipo          | O que cobre                                                     | Onde                                              |
-| ------------- | --------------------------------------------------------------- | ------------------------------------------------- |
-| Unitário      | Regras, reducers, geometria, rede, voz e telas                  | [`tests/unit`](../tests/unit)                     |
-| Ponta a ponta | Sorteio completo, som, foto até o bingo, jogo salvo             | [`tests/e2e`](../tests/e2e)                       |
-| Não funcional | Tamanho, tempo, memória, precisão, privacidade e acessibilidade | [`tests/non-functional`](../tests/non-functional) |
+| Tipo          | O que cobre                                                       | Onde                                              |
+| ------------- | ----------------------------------------------------------------- | ------------------------------------------------- |
+| Unitário      | Regras, reducers, geometria, rede, voz e telas                    | [`tests/unit`](../tests/unit)                     |
+| Ponta a ponta | Sorteio completo, som, foto até o bingo, jogo salvo, site offline | [`tests/e2e`](../tests/e2e)                       |
+| Não funcional | Tamanho, tempo, memória, precisão, privacidade e acessibilidade   | [`tests/non-functional`](../tests/non-functional) |
 
 A cobertura mínima dos unitários é de 90% das linhas e 85% dos desvios.
 
-Os testes de navegador abrem o `dist/index.html` direto do disco, com a rede desligada e em tamanho de celular. É o mesmo jeito de quem baixa o app.
+Os testes de navegador abrem o `dist/index.html` direto do disco, com a rede desligada e em tamanho de celular. É o mesmo jeito de quem baixa o app. O site publicado tem um teste à parte: abre uma vez, o servidor é desligado e o jogo precisa continuar.
 
 Nenhuma foto real fica no repositório. As fotos de teste são cartelas desenhadas na hora, com inclinação, sombra e desfoque: veja [`cardPhoto.ts`](../tests/support/cardPhoto.ts).
 

@@ -6,7 +6,7 @@ O motivo de cada escolha importante e o que ela custa.
 
 **Por quê:** o app precisa funcionar sem internet, e um arquivo se passa por mensagem ou cabo e abre com um toque.
 
-**Custo:** as vozes e os pesos viram texto, cerca de um terço maior que o arquivo original. Um PWA guardaria os dados com mais garantia, mas exige hospedagem e uma primeira visita com internet.
+**Custo:** as vozes e os pesos viram texto, cerca de um terço maior que o arquivo original. O mesmo arquivo é publicado como site, com um service worker pequeno, para quem prefere abrir por link.
 
 ## Leitor próprio, sem Tesseract
 
