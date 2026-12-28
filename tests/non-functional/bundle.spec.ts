@@ -22,8 +22,9 @@ test('o arquivo único cabe no limite', () => {
 });
 
 test('o HTML não aponta para nenhum arquivo externo', () => {
-  const tags = html.replaceAll(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, (block) =>
-    block.slice(0, block.indexOf('>') + 1),
-  );
+  const tags = html
+    .replaceAll(/<(script|style)[^>]*>[\s\S]*?<\/\1>/g, (block) => block.slice(0, block.indexOf('>') + 1))
+    // Link para clicar e endereço oficial não carregam nada.
+    .replaceAll(/<a [^>]*>|<link rel="canonical"[^>]*>/g, '');
   expect(tags).not.toMatch(/(?:src|href)="(?!data:)/);
 });

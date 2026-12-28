@@ -8,6 +8,12 @@ O motivo de cada escolha importante e o que ela custa.
 
 **Custo:** as vozes e os pesos viram texto, cerca de um terço maior que o arquivo original. O mesmo arquivo é publicado como site, com um service worker pequeno, para quem prefere abrir por link.
 
+## Texto para buscadores fora do React
+
+**Por quê:** o jogo quase não tem texto, e nem todo buscador roda JavaScript. A explicação fica no [`index.html`](../index.html), abaixo do jogo, e o build põe o código no fim do arquivo para o texto vir primeiro.
+
+**Custo:** a página ganha rolagem. No app instalado o texto não aparece. O endereço do site se repete no `index.html`, no `robots.txt` e no `sitemap.xml`, e um teste confere se todos combinam.
+
 ## Leitor próprio, sem Tesseract
 
 **Por quê:** a cartela tem formato fixo, e só importam dez dígitos. Uma rede de 56 KB com as regras do bingo resolve, enquanto um OCR geral pesa vários megabytes e não conhece as colunas.

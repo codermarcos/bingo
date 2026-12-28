@@ -29,11 +29,11 @@ Qualquer aviso reprova. Uma exceção no código precisa dizer o motivo no comen
 
 ## Testes
 
-| Tipo          | O que cobre                                                       | Onde                                              |
-| ------------- | ----------------------------------------------------------------- | ------------------------------------------------- |
-| Unitário      | Regras, reducers, geometria, rede, voz e telas                    | [`tests/unit`](../tests/unit)                     |
-| Ponta a ponta | Sorteio completo, som, foto até o bingo, jogo salvo, site offline | [`tests/e2e`](../tests/e2e)                       |
-| Não funcional | Tamanho, tempo, memória, precisão, privacidade e acessibilidade   | [`tests/non-functional`](../tests/non-functional) |
+| Tipo          | O que cobre                                                          | Onde                                              |
+| ------------- | -------------------------------------------------------------------- | ------------------------------------------------- |
+| Unitário      | Regras, reducers, geometria, rede, voz e telas                       | [`tests/unit`](../tests/unit)                     |
+| Ponta a ponta | Sorteio completo, som, foto até o bingo, jogo salvo, site offline    | [`tests/e2e`](../tests/e2e)                       |
+| Não funcional | Tamanho, tempo, memória, precisão, privacidade, acessibilidade e SEO | [`tests/non-functional`](../tests/non-functional) |
 
 A cobertura mínima dos unitários é de 90% das linhas e 85% dos desvios.
 

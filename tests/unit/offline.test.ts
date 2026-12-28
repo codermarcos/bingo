@@ -5,7 +5,7 @@ const register = vi.fn<(path: string) => Promise<void>>();
 const manifest = () => document.querySelector('link[rel="manifest"]');
 
 afterEach(() => {
-  manifest()?.remove();
+  for (const link of document.querySelectorAll('link')) link.remove();
   register.mockReset();
   vi.unstubAllGlobals();
 });
@@ -21,6 +21,7 @@ describe('enableOffline', () => {
     await enableOffline();
     expect(register).toHaveBeenCalledWith('sw.js');
     expect(manifest()?.getAttribute('href')).toBe('manifest.webmanifest');
+    expect(document.querySelector('link[rel="icon"]')?.getAttribute('href')).toBe('icone-192.png');
   });
 
   it('não faz nada no arquivo aberto do disco', async () => {
