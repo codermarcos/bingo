@@ -84,7 +84,7 @@ flowchart LR
 
 ## Publicação
 
-O site fica em **[bingo.codermarcos.zone](https://bingo.codermarcos.zone)**, no GitHub Pages.
+O site fica em **[bingo.codermarcos.link](https://bingo.codermarcos.link)**, no GitHub Pages.
 
 ```mermaid
 flowchart LR

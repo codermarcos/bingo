@@ -4,7 +4,7 @@
 
 <h1 align="center">Sorteador de bingo</h1>
 
-<h2 align="center">🎱 <a href="https://bingo.codermarcos.zone">Jogar agora em bingo.codermarcos.zone</a></h2>
+<h2 align="center">🎱 <a href="https://bingo.codermarcos.link">Jogar agora em bingo.codermarcos.link</a></h2>
 
 <p align="center">
   Abra uma vez com internet. Depois funciona sem ela, e dá para instalar na tela inicial do celular.
@@ -44,7 +44,7 @@ Para gerar o build:
 npm run build   # cria a pasta dist
 ```
 
-Cada push na `main` que passa em todas as checagens vai para [bingo.codermarcos.zone](https://bingo.codermarcos.zone).
+Cada push na `main` que passa em todas as checagens vai para [bingo.codermarcos.link](https://bingo.codermarcos.link).
 
 O `dist/index.html` também funciona sozinho: copie para o celular e abra no Chrome, sem site e sem internet. Ele fica anexado a cada execução, na aba Actions.
 
