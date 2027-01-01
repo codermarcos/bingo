@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import styles from './App.module.css';
-import { leaders } from './domain/card.ts';
+import { standingOf } from './domain/card.ts';
 import { cardsReducer, initialCards, parseCards } from './features/cards/cardsState.ts';
 import { CardsScreen } from './features/cards/CardsScreen.tsx';
 import { DrawScreen } from './features/draw/DrawScreen.tsx';
@@ -48,14 +48,21 @@ export function App() {
             >
               {speech.isOn ? 'Com som' : 'Sem som'}
             </button>
-            <ConfirmButton label="Reiniciar" disabled={drawn.length === 0} onConfirm={silently(reset)} />
+            <ConfirmButton
+              label="Reiniciar"
+              disabled={drawn.length === 0 && cards.cards.length === 0}
+              onConfirm={silently(() => {
+                reset();
+                dispatchCards({ type: 'clear' });
+              })}
+            />
           </>
         )}
       </nav>
       {screen === 'draw' ? (
         <DrawScreen
           drawn={drawn}
-          standing={leaders(cards.cards, drawn, cards.rule)}
+          standing={standingOf(cards.cards, drawn, cards.rule)}
           message={speech.message}
           onDraw={() => {
             speech.announce(draw());

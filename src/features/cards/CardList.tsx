@@ -1,4 +1,4 @@
-import { type Card, CARD_SIZE, missingToWin, type WinRule } from '../../domain/card.ts';
+import { type Card, CARD_SIZE, missingToWin, prizeOf, type WinRule } from '../../domain/card.ts';
 import { ConfirmButton } from '../../shared/ConfirmButton.tsx';
 import { CardGrid } from './CardGrid.tsx';
 import styles from './CardList.module.css';
@@ -11,10 +11,9 @@ interface Props {
   dispatch: (action: CardsAction) => void;
 }
 
-function status(missing: number): string {
-  if (missing === 0) return 'Bingo!';
-  return `${missing > 1 ? 'Faltam' : 'Falta'} ${missing}`;
-}
+const PRIZE_NAMES: Record<WinRule, string> = { line: 'Quina!', full: 'Cartela cheia!' };
+
+const missingText = (missing: number): string => `${missing > 1 ? 'Faltam' : 'Falta'} ${missing}`;
 
 export function CardList({ cards, drawn, rule, dispatch }: Props) {
   if (cards.length === 0) {
@@ -26,12 +25,14 @@ export function CardList({ cards, drawn, rule, dispatch }: Props) {
     );
   }
   return cards.map(({ id, name, numbers }) => {
-    const missing = missingToWin(numbers, drawn, rule);
+    const prize = prizeOf(numbers, drawn, rule);
     return (
       <article key={id} className={styles.card} aria-label={name}>
         <header>
           <h3>{name}</h3>
-          <strong data-won={missing === 0}>{status(missing)}</strong>
+          <strong data-won={prize !== null}>
+            {prize ? PRIZE_NAMES[prize] : missingText(missingToWin(numbers, drawn, rule))}
+          </strong>
         </header>
         <CardGrid
           renderCell={(cell) => (

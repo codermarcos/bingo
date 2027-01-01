@@ -48,7 +48,7 @@ try {
     await page.reload();
     await page.screenshot(image(`sorteio-${colorScheme}`));
   }
-  await page.getByRole('button', { name: /^Bingo!/ }).click();
+  await page.getByRole('button', { name: /fez uma quina!$/ }).click();
   await page.screenshot(image('cartelas'));
 } finally {
   await browser.close();

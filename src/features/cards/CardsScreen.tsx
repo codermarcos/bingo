@@ -8,8 +8,7 @@ import { PhotoButtons } from './PhotoButtons.tsx';
 import { usePhotoReader } from './usePhotoReader.ts';
 
 const RULE_NAMES: Record<WinRule, string> = {
-  line: 'Linha ou coluna',
-  diagonal: 'Linha, coluna ou diagonal',
+  line: 'Quina (linha, coluna ou diagonal)',
   full: 'Cartela cheia',
 };
 

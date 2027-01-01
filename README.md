@@ -26,7 +26,7 @@ Sorteador de bingo de 75 bolas para usar no celular. Ele lê cada número em voz
 - **Fala a letra e o número** com vozes gravadas em português. Tocar em qualquer número repete a leitura.
 - **Lê cartelas por foto**, mesmo inclinadas, com sombra ou várias na mesma imagem.
 - **Pede conferência quando tem dúvida**: a casa incerta aparece em amarelo, ao lado da foto alinhada.
-- **Avisa quem está perto de ganhar** por linha ou coluna, com diagonal ou por cartela cheia.
+- **Avisa quem está perto de ganhar** e diz se foi quina (linha, coluna ou diagonal) ou cartela cheia.
 - **Guarda o jogo no aparelho.** Nenhuma foto sai do celular.
 
 ## Desenvolver

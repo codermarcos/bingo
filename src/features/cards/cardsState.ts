@@ -36,6 +36,7 @@ export type CardsAction =
   | { type: 'save' }
   | { type: 'discard' }
   | { type: 'remove'; id: string }
+  | { type: 'clear' }
   | { type: 'setRule'; rule: WinRule };
 
 export const initialCards: CardsState = { cards: [], drafts: [], rule: 'line' };
@@ -91,6 +92,8 @@ export function cardsReducer(state: CardsState, action: CardsAction): CardsState
       return { ...state, drafts: state.drafts.slice(1) };
     case 'remove':
       return { ...state, cards: state.cards.filter(({ id }) => id !== action.id) };
+    case 'clear':
+      return { ...state, cards: [], drafts: [] };
     case 'setRule':
       return { ...state, rule: action.rule };
   }

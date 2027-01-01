@@ -40,15 +40,22 @@ test('explica o que fazer quando a foto não tem cartela', async ({ page, browse
   await expect(page.getByRole('status')).toContainText('Não achei a cartela');
 });
 
-test('anuncia o bingo no meio do sorteio', async ({ page, browser }) => {
+test('anuncia a quina no meio do sorteio e reiniciar apaga a cartela', async ({ page, browser }) => {
   const card = randomCard(4);
   await openCards(page);
   await uploadPhotos(page, [await photographCards(browser, [card])]);
   await page.getByRole('button', { name: 'Salvar cartela' }).click();
   await page.getByRole('button', { name: 'Sorteio' }).click();
-  const bingo = page.getByRole('button', { name: `Bingo! ${card.series}` });
+  const bingo = page.getByRole('button', { name: `${card.series} fez uma quina!` });
   const draw = page.getByRole('button', { name: 'Sortear' });
   while (!(await bingo.isVisible())) await draw.click();
   await bingo.click();
-  await expect(page.getByRole('article').getByText('Bingo!')).toBeVisible();
+  await expect(page.getByRole('article').getByText('Quina!')).toBeVisible();
+
+  await page.getByRole('button', { name: 'Sorteio' }).click();
+  await page.getByRole('button', { name: 'Reiniciar' }).click();
+  await page.getByRole('button', { name: 'Confirmar?' }).click();
+  await page.reload();
+  await expect(page.getByText('Inicie o sorteio')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Cartelas', exact: true })).toBeVisible();
 });

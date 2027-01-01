@@ -48,6 +48,11 @@ describe('cardsReducer', () => {
     expect(cardsReducer(saved, { type: 'remove', id: 'a' }).cards).toEqual([]);
   });
 
+  it('apaga as cartelas e a fila, mas mantém a regra', () => {
+    const playing: CardsState = { ...saved, drafts: [draft], rule: 'full' };
+    expect(cardsReducer(playing, { type: 'clear' })).toEqual({ cards: [], drafts: [], rule: 'full' });
+  });
+
   it('troca a regra', () => {
     expect(cardsReducer(initialCards, { type: 'setRule', rule: 'full' }).rule).toBe('full');
   });
@@ -55,13 +60,17 @@ describe('cardsReducer', () => {
 
 describe('parseCards', () => {
   it('recupera exatamente o que foi salvo', () => {
-    const state = { ...saved, drafts: [{ ...draft, preview: 'data:,' }, typedDraft('t')], rule: 'diagonal' as const };
+    const state = { ...saved, drafts: [{ ...draft, preview: 'data:,' }, typedDraft('t')], rule: 'full' as const };
     expect(parseCards(JSON.parse(JSON.stringify(state)))).toEqual(state);
   });
 
   it('ignora só os itens estragados', () => {
     const state = { cards: [saved.cards[0], { id: 1 }, null], drafts: ['x', { ...draft, numbers: [1] }], rule: 'nada' };
     expect(parseCards(state)).toEqual({ ...saved, rule: 'line' });
+  });
+
+  it('troca a antiga regra da diagonal pela quina, que já inclui as diagonais', () => {
+    expect(parseCards({ ...saved, rule: 'diagonal' })).toEqual({ ...saved, rule: 'line' });
   });
 
   it.each([null, 'texto', {}, { cards: [] }])('descarta %j', (value) => {

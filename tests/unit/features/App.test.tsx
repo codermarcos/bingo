@@ -15,9 +15,14 @@ vi.mock('../../../src/reader/photo.ts', () => ({ readPhoto: vi.fn<typeof readPho
 const button = (name: string | RegExp) => screen.getByRole('button', { name });
 const card = { id: 'a', name: '421', numbers: SAMPLE_NUMBERS };
 
-function saveGame(drawn: number[], cards: unknown[] = []) {
+function saveGame(drawn: number[], cards: unknown[] = [], rule = 'line') {
   localStorage.setItem('sorteador-de-bingo:sorteio', JSON.stringify(drawn));
-  localStorage.setItem('sorteador-de-bingo:cartelas', JSON.stringify({ cards, drafts: [], rule: 'line' }));
+  localStorage.setItem('sorteador-de-bingo:cartelas', JSON.stringify({ cards, drafts: [], rule }));
+}
+
+/** Faz o sorteio sair em ordem: sempre a menor bola que ainda não saiu. */
+function drawInOrder() {
+  vi.spyOn(crypto, 'getRandomValues').mockImplementation((values) => values);
 }
 
 beforeEach(() => {
@@ -63,6 +68,23 @@ describe('sorteio', () => {
     expect(screen.getByText('Inicie o sorteio')).toBeDefined();
   });
 
+  it.each([
+    ['com bolas sorteadas', [7]],
+    ['antes da primeira bola', []],
+  ])('reiniciar apaga as cartelas %s', async (_, drawn) => {
+    saveGame(drawn, [card]);
+    const user = userEvent.setup();
+    const { unmount } = render(<App />);
+    await user.click(button('Reiniciar'));
+    expect(button('Cartelas (1)')).toBeDefined();
+    await user.click(button('Confirmar?'));
+    expect(button('Cartelas')).toBeDefined();
+    expect(button('Reiniciar')).toHaveProperty('disabled', true);
+    unmount();
+    render(<App />);
+    expect(button('Cartelas')).toBeDefined();
+  });
+
   it('avisa quando sorteia sem som e repete a bola ao ligar', async () => {
     const user = userEvent.setup();
     render(<App />);
@@ -91,12 +113,41 @@ describe('sorteio', () => {
 });
 
 describe('cartelas', () => {
-  it('avisa quem fez bingo e abre as cartelas', async () => {
+  it('avisa quem fez quina e abre as cartelas', async () => {
     saveGame([36, 32, 42, 35], [card]);
     const user = userEvent.setup();
     render(<App />);
-    await user.click(button('Bingo! 421'));
-    expect(within(screen.getByRole('article', { name: '421' })).getByText('Bingo!')).toBeDefined();
+    await user.click(button('421 fez uma quina!'));
+    expect(within(screen.getByRole('article', { name: '421' })).getByText('Quina!')).toBeDefined();
+  });
+
+  it('o aviso da quina na diagonal some no sorteio seguinte', async () => {
+    drawInOrder();
+    saveGame([30, 54, 71, 1, 2, 3, 4], [{ ...card, name: 'Marcos' }]);
+    const user = userEvent.setup();
+    render(<App />);
+    expect(button('Falta 1 para: Marcos')).toBeDefined();
+    await user.click(button('Sortear'));
+    expect(button('Repetir B 5')).toBeDefined();
+    expect(button('Marcos fez uma quina!')).toBeDefined();
+    await user.click(button('Sortear'));
+    expect(button('Repetir B 6')).toBeDefined();
+    expect(screen.queryByRole('button', { name: /Marcos/ })).toBeNull();
+    await user.click(button('Desfazer'));
+    expect(button('Marcos fez uma quina!')).toBeDefined();
+  });
+
+  it('o aviso da cartela cheia continua no sorteio seguinte', async () => {
+    saveGame(
+      SAMPLE_NUMBERS.filter((number) => number !== null),
+      [card, { ...card, id: 'b', name: 'Ana' }],
+      'full',
+    );
+    const user = userEvent.setup();
+    render(<App />);
+    await user.click(button('Sortear'));
+    await user.click(button('421 e Ana fizeram cartela cheia!'));
+    expect(screen.getAllByText('Cartela cheia!')).toHaveLength(2);
   });
 
   it('resume a lista quando muita gente empata', () => {
