@@ -1,15 +1,17 @@
-import type { Standing } from '../../domain/card.ts';
+import type { Standing, WinRule } from '../../domain/card.ts';
 import styles from './LeaderNotice.module.css';
 
 const MAX_NAMES = 4;
+const PRIZE_NAMES: Record<WinRule, string> = { line: 'uma quina', full: 'cartela cheia' };
+const list = new Intl.ListFormat('pt-BR');
 
 function summarize(names: readonly string[]): string {
-  const shown = names.slice(0, MAX_NAMES).join(', ');
-  return names.length > MAX_NAMES ? `${shown} e mais ${names.length - MAX_NAMES}` : shown;
+  const shown = names.slice(0, MAX_NAMES);
+  return list.format(names.length > MAX_NAMES ? [...shown, `mais ${names.length - MAX_NAMES}`] : shown);
 }
 
-function message({ missing, names }: Standing): string {
-  if (missing === 0) return `Bingo! ${summarize(names)}`;
+function message({ prize, missing, names }: Standing): string {
+  if (missing === 0) return `${summarize(names)} ${names.length > 1 ? 'fizeram' : 'fez'} ${PRIZE_NAMES[prize]}!`;
   return `${missing > 1 ? 'Faltam' : 'Falta'} ${missing} para: ${summarize(names)}`;
 }
 

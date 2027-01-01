@@ -65,7 +65,7 @@ São dois estados, cada um com o seu reducer, ambos gravados no `localStorage`:
 | `sorteador-de-bingo:sorteio`  | Bolas sorteadas, em ordem                    |
 | `sorteador-de-bingo:cartelas` | Cartelas salvas, fila de conferência e regra |
 
-Quem ganhou não fica guardado: é calculado a partir desses dois. Por isso desfazer uma bola também desfaz o bingo.
+Quem ganhou não fica guardado: é calculado a partir desses dois. Por isso desfazer uma bola também desfaz o bingo. Reiniciar apaga o sorteio, as cartelas e a fila de conferência, e mantém a regra.
 
 Ao abrir, o conteúdo salvo é validado. Um item estragado é ignorado sem derrubar o resto.
 
